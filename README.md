@@ -1,78 +1,91 @@
-# Flight Data Analysis
+# Flipkart Product Data Analysis
 
 ## Overview
 
-This project analyzes airline flight delay and cancellation data using Python, Pandas, NumPy, Matplotlib, and Seaborn.
+This project analyzes Flipkart product data using Python, Pandas, NumPy, Matplotlib, and Seaborn.
 
-The notebook follows a structured workflow covering data understanding, data quality assessment, feature engineering, exploratory data analysis (EDA), visualization, KPI analysis, and interpretation of airline, airport, monthly, and delay-cause patterns.
+The notebook covers data inspection and cleaning, feature engineering, product and category analysis, pricing and discount analysis, brand analysis, rating analysis, and comparison of Flipkart Advantage products with non-Advantage products.
 
 ## Objectives
 
-- Understand the structure and quality of the airline delay dataset.
-- Identify and handle missing values, duplicate records, and datatype issues.
-- Calculate flight, delay, cancellation, and diversion metrics.
-- Analyze delay causes such as carrier, weather, NAS, security, and late-aircraft delays.
-- Compare airline and airport performance.
-- Examine monthly trends in flight volume, delays, cancellations, and diversions.
-- Create derived metrics such as delay rate, cancellation rate, and average delay.
-- Present key findings through charts and a KPI dashboard.
+- Understand the structure and quality of the Flipkart product dataset.
+- Handle missing and inconsistent values appropriately.
+- Validate product identifiers and price fields.
+- Create useful analytical features from the original dataset.
+- Analyze product categories, brands, prices, discounts, and ratings.
+- Examine rating availability and its limitations.
+- Compare Flipkart Advantage and non-Advantage products.
+- Communicate findings through tables and visualizations.
 
-## Data Cleaning
+## Data Cleaning and Preparation
 
-The notebook includes the following cleaning and preparation steps:
+The notebook includes the following steps:
 
-- Inspected dataset shape, columns, data types, and statistical summaries.
-- Checked missing values and removed rows with missing values where appropriate.
-- Checked for duplicated records.
-- Converted selected numeric columns to integer datatype.
-- Checked for invalid or negative values.
-- Removed records where the number of arriving flights was zero.
-- Converted numeric month values into month names.
-- Created a `delay_cause` feature by aggregating the major delay-cause columns.
+- Inspected the dataset structure, columns, and unique values.
+- Evaluated missing values.
+- Filled missing brand values with `No Brand`.
+- Converted `crawl_timestamp` to datetime.
+- Converted `overall_rating` to numeric values.
+- Represented `No rating available` as missing values rather than zero.
+- Checked product identifiers and treated `uniq_id` as the unique record identifier.
+- Checked for suspicious or invalid price values.
+- Retained missing price values rather than introducing artificial values.
+- Created discount-related features.
+
+## Feature Engineering
+
+The project creates several analytical features, including:
+
+- `discount_amount`
+- `discount_percentage`
+- `discount_status`
+- `top_category`
+- `second_category`
+- `product_name_length`
+- `description_length`
+- `image_count`
+- `rating_available`
+
+These features support deeper analysis of product pricing, discounts, categories, and customer ratings.
 
 ## Analysis Performed
 
-### Airline Analysis
-- Total flights by airline.
-- Total delay minutes by airline.
-- Delay rate by airline.
-- Average delay per delayed flight.
-- Cancellation rate by airline.
+### Product and Category Analysis
+- Product counts by top-level category.
+- Retail price distributions.
+- Discounted price distributions.
+- Discount percentage distributions.
+- Category-level price comparisons.
+- Category-level discount comparisons.
 
-### Airport Analysis
-- Total flights by airport.
-- Total delay minutes by airport.
-- Airport delay rate.
-- Airport cancellation rate.
-- Average delay per delayed flight.
+### Brand Analysis
+- Top 10 brands by number of products.
+- Average retail and discounted prices for major brands.
+- Average discount percentage by brand.
+- Brand rating analysis with a minimum rated-product threshold.
+- Rating availability across brands.
+- Price positioning of major brands.
 
-### Monthly Analysis
-- Monthly flight volume.
-- Monthly delayed flights.
-- Monthly delay minutes.
-- Monthly cancellations.
-- Monthly diversions.
-- Monthly delay rate.
+### Rating Analysis
+- Percentage of products with an available rating.
+- Distribution of product ratings.
+- Average ratings by category.
+- Comparison of rated and unrated products by price.
+- Relationship between discount percentage and rating.
+- Discussion of the reliability of rating comparisons when sample sizes are small.
 
-### Delay Cause Analysis
-The project analyzes five major delay causes:
+### Flipkart Advantage Analysis
 
-- Carrier delay
-- Weather delay
-- NAS delay
-- Security delay
-- Late aircraft delay
+The notebook compares Flipkart Advantage and non-Advantage products using:
 
-### Visualizations
+- Product count and percentage.
+- Average retail price.
+- Average discounted price.
+- Average discount percentage.
+- Rating availability.
+- Category coverage.
 
-The notebook contains multiple visualizations, including:
-
-- Line charts
-- Bar charts
-- Pie charts
-- Box plots
-- Correlation heatmaps
-- KPI summary tables
+The notebook's final analysis reports that Flipkart Advantage products represent 3.93% of the dataset, with higher rating availability but lower average discount percentage than non-Advantage products.
 
 ## Technologies Used
 
@@ -86,10 +99,10 @@ The notebook contains multiple visualizations, including:
 ## Project Structure
 
 ```text
-flight-data-analysis/
-├── flight_analysis.ipynb
+flipkart-product-data-analysis/
+├── flipkart_analysis.ipynb
 ├── data/
-│   └── Airline_Delay_Cause.csv
+│   └── flipkart.csv
 ├── README.md
 └── requirements.txt
 ```
@@ -99,7 +112,7 @@ flight-data-analysis/
 1. Clone the repository.
 2. Install the required Python packages.
 3. Place the dataset in the expected `data/` location or update the dataset path in the notebook.
-4. Open `flight_analysis.ipynb` in Jupyter Notebook or JupyterLab.
+4. Open `flipkart_analysis.ipynb` in Jupyter Notebook or JupyterLab.
 5. Run the cells from top to bottom.
 
 Example installation:
@@ -110,4 +123,4 @@ pip install pandas numpy matplotlib seaborn jupyter
 
 ## Key Outcome
 
-The project provides a structured view of airline operational performance by combining data cleaning, feature engineering, statistical analysis, and visualization. It can be used as a portfolio example of practical exploratory data analysis with Python.
+This project demonstrates a practical end-to-end exploratory data analysis workflow using e-commerce product data. It combines data-quality decisions, feature engineering, descriptive statistics, segmentation, pricing analysis, brand analysis, rating analysis, and business-oriented comparisons.
